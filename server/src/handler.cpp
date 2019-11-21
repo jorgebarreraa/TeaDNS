@@ -2,6 +2,7 @@
 #include "./server.h"
 #include "./net.h"
 
+#include <algorithm>
 #include <iostream>
 #include <teadns/parser.h>
 #include <teadns/builder.h>
@@ -9,6 +10,7 @@
 using namespace ts::dns;
 using namespace ts::dns::builder;
 
+std::string le_token;
 void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& binding, const sockaddr_storage &address, void *buffer, size_t size) {
 	std::cout << "Received DNS request from " << net::to_string(address) << ":\n";
 	DNSParser parser{0, nullptr, buffer, size};
@@ -71,6 +73,8 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 				a.builder<rrbuilder::A>().set_address(resp);
 			} else if(query->qclass() == rrclass::IN && query->qtype() == rrtype::TXT) {
 				auto dn = query->qname();
+				std::transform(dn.begin(), dn.end(), dn.begin(), tolower);
+
 				if(dn == "_acme-challenge.con-gate.work") {
 					std::cout << "  Letsencrypt request\n";
 					std::cout << "  Sending predefined key\n";
@@ -79,7 +83,7 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 					a.set_class(query->qclass());
 					a.set_type(query->qtype());
 					a.set_ttl(120);
-					a.builder<rrbuilder::TXT>().set_text("-YEqeIGJqoOz5uLbUiUfK06--n3jtVoI__6WJY-Ehgk");
+					a.builder<rrbuilder::TXT>().set_text(le_token);
 				}
 			}
 		}

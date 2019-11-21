@@ -30,6 +30,7 @@ std::vector<sockaddr_storage> bindings(uint16_t port) {
 	return result;
 }
 
+extern std::string le_token;
 int main(int argc, char** argv) {
 	evthread_use_pthreads();
 
@@ -66,6 +67,9 @@ int main(int argc, char** argv) {
 		if(line == "end" || line == "stop") {
 			std::cout << "Stopping server\n";
 			break;
+		} else if(line.length() > 13 && line.substr(0, 13) == "set-le-token ") {
+			le_token = line.substr(13);
+			std::cout << "Setting letsencrypt token to: " << le_token << "\n";
 		} else {
 			std::cerr << "Unknown command \"" << line << "\"\n";
 		}
