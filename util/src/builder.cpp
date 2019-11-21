@@ -120,3 +120,16 @@ bool rrbuilder::A::build(char *&buffer, size_t &max_size, std::string &error) {
 	max_size -= 4;
 	return true;
 }
+
+bool rrbuilder::TXT::build(char *&buffer, size_t &max_size, std::string &error) {
+	if(max_size + 1 < this->_text.size()) {
+		error = "buffer too small";
+		return false;
+	}
+
+	*buffer = this->_text.size();
+	memcpy(buffer + 1, this->_text.data(), this->_text.size());
+	buffer += this->_text.size() + 1;
+	max_size -= this->_text.size() + 1;
+	return true;
+}
