@@ -143,6 +143,31 @@ namespace ts::dns {
 					uint32_t address{0};
 			);
 
+			define_builder(AAAA, base,
+			       inline void set_address(const uint32_t (&address)[4]) {
+				       this->set_address(address[0], address[1], address[2], address[3]);
+				   }
+
+	               inline void set_address(uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
+		               this->address[0] = a;
+		               this->address[1] = b;
+		               this->address[2] = c;
+		               this->address[3] = d;
+	               }
+
+	               inline void set_address(const uint8_t (&address)[16]) {
+		               this->set_address(
+				               (uint32_t) htonl((address[ 0] << 24UL) | (address[ 1] << 16UL) | (address[ 2] << 8UL) | address[ 3]),
+				               (uint32_t) htonl((address[ 4] << 24UL) | (address[ 5] << 16UL) | (address[ 6] << 8UL) | address[ 7]),
+				               (uint32_t) htonl((address[ 8] << 24UL) | (address[ 8] << 16UL) | (address[10] << 8UL) | address[11]),
+				               (uint32_t) htonl((address[12] << 24UL) | (address[13] << 16UL) | (address[14] << 8UL) | address[15])
+		               );
+	               }
+
+	           private:
+	               uint32_t address[4]{0, 0, 0, 0};
+			);
+
 			define_builder(TXT, base,
 	               inline void set_text(const std::string& text) { this->_text = text; }
 	            private:

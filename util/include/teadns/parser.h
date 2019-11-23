@@ -88,6 +88,8 @@ namespace ts::dns {
 			rr_list_t parsed_additionals;
 	};
 
+	std::vector<std::string_view> parse_dn(const std::string_view& /* dn */);
+
 	namespace parser {
 		#ifndef WIN32
 		class DNSHeader {

@@ -1,6 +1,7 @@
 #include "./server.h"
 #include "./handler.h"
 #include "./net.h"
+#include "logger.h"
 
 #include <event.h>
 #include <functional>
@@ -280,18 +281,17 @@ void DNSServer::event_cb_read(evutil_socket_t fd, short, void *ptr_binding) {
 			if(errno == EAGAIN)
 				break;
 
-			std::cerr << "Failed to receive data: " << errno << "/" << strerror(errno) << "\n";
+			log_network()->warn("Failed to receive data from fd {}: {}/{}", fd, errno, strerror(errno));
 			break; /* this should never happen! */
 		}
 
 		read_count++;
-		//buffer, (size_t) read_length
 
 		auto handler = binding->server->handler;
 		if(handler)
 			handler->handle_message(binding_ref, source_address, buffer, read_length);
 		else
-			std::cerr << "Dropping " << read_length << " bytes from " << net::to_string(source_address, true) << " because we've no handler\n";
+			log_network()->warn("Dropping {} bytes from {} because we've no handler", read_length, net::to_string(source_address, true));
 	}
 }
 
@@ -315,7 +315,7 @@ void DNSServer::event_cb_write(evutil_socket_t fd, short, void *ptr_binding) {
 
 		code = sendto(fd, (char*) buffer + sizeof(DNSServerBinding::BindingBuffer), buffer->size, 0, (sockaddr*) &buffer->target, sizeof(buffer->target));
 		if(code <= 0)
-			std::cerr << "Failed to send DNS response to " << net::to_string(buffer->target, true) << ": " << errno << "/" << strerror(errno);
+			log_network()->error("Failed to send DNS response to {}: {}/{}", net::to_string(buffer->target, true), errno, strerror(errno));
 		free(buffer);
 	}
 }

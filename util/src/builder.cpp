@@ -121,6 +121,18 @@ bool rrbuilder::A::build(char *&buffer, size_t &max_size, std::string &error) {
 	return true;
 }
 
+bool rrbuilder::AAAA::build(char *&buffer, size_t &max_size, std::string &error) {
+	if(max_size < 16) {
+		error = "buffer too small";
+		return false;
+	}
+
+	memcpy(buffer, &this->address[0], 16);
+	buffer += 16;
+	max_size -= 16;
+	return true;
+}
+
 bool rrbuilder::TXT::build(char *&buffer, size_t &max_size, std::string &error) {
 	if(max_size + 1 < this->_text.size()) {
 		error = "buffer too small";

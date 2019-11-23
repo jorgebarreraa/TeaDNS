@@ -401,3 +401,19 @@ std::string named_base::name() {
 	return this->handle->dns_data()->parse_dns_dn(error, index, true);
 #endif
 }
+
+
+std::vector<std::string_view> ts::dns::parse_dn(const std::string_view &dn) {
+	std::vector<std::string_view> result{};
+	result.reserve(8);
+
+	size_t index{0}, found{0};
+	do {
+		found = dn.find('.', index);
+		const auto length = (found == -1 ? dn.length() : found) - index;
+		result.emplace_back(dn.substr(index, length));
+		index = found;
+	} while(++index);
+
+	return result;
+}
