@@ -54,7 +54,7 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 			try {
 				create_answer(response, addr_data, *query);
 			} catch(std::exception& ex) {
-				logger->error("[{}] Failed to generate answer for query. Cought an exception: {}", addr_data.str, ex.what());
+				logger->error("[{}] Failed to generate answer for query. Caught an exception: {}", addr_data.str, ex.what());
 			}
 		}
 
