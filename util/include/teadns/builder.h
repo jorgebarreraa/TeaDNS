@@ -207,6 +207,9 @@ namespace ts::dns {
 				return this->_answers[index];
 			}
 
+			inline size_t answer_count() const { return this->_answers.size(); }
+			inline size_t query_count() const { return this->_queries.size(); }
+
 			size_t build(char* /* buffer */, size_t /* max length */, std::string& /* error */);
 		private:
 			builder::DNSHeader _header{};

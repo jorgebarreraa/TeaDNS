@@ -58,7 +58,7 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 			}
 		}
 
-		if(parser.answers().empty())
+		if(response.answer_count() == 0)
 			response.header().set_response_code(rcode::NXDOMAIN);
 		else
 			response.header().set_response_code(rcode::NOERROR);
