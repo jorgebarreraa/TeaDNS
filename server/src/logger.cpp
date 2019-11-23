@@ -51,4 +51,5 @@ bool logger::setup(std::string& error) {
 
 bool logger::shutdown() {
 	spdlog::drop_all();
+	return true;
 }
