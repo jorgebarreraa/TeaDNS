@@ -46,6 +46,7 @@ bool logger::setup(std::string& error) {
 	spdlog::apply_all([](const std::shared_ptr<spdlog::logger>& l) {
 		l->set_level(spdlog::level::trace);
 	});
+	spdlog::flush_every(std::chrono::seconds(5));
 	return true;
 }
 
