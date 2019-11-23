@@ -106,6 +106,9 @@ void DNSServer::stop() {
 
 	event_free(this->event_base_ticker);
 	this->event_base_ticker = nullptr;
+
+	event_base_free(this->event_base);
+	this->event_base = nullptr;
 }
 
 bool DNSServer::bind(DNSServerBinding &binding, std::string &error) {

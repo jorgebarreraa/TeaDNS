@@ -90,6 +90,10 @@ int main(int argc, char** argv) {
 		}
 	}
 
+	server.stop();
+
+	log_general()->info("Server stopped");
 	logger::shutdown();
+	libevent_global_shutdown();
 	return 0;
 }

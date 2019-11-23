@@ -28,7 +28,7 @@ namespace ts::dns {
 			int socket{0};
 			std::string error{};
 
-			inline bool active() const { return this->socket != 0; }
+			[[nodiscard]] inline bool active() const { return this->socket != 0; }
 
 			std::mutex io_lock{};
 
@@ -44,7 +44,7 @@ namespace ts::dns {
 	class DNSHandler;
 	class DNSServer {
 		public:
-			DNSServer(std::shared_ptr<DNSHandler>  handler) : handler{std::move(handler)} {};
+			explicit DNSServer(std::shared_ptr<DNSHandler>  handler) : handler{std::move(handler)} {};
 			virtual ~DNSServer();
 
 			bool start(const std::vector<sockaddr_storage>& /* bindings */, std::string& /* error */);
