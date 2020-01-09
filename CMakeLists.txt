@@ -2,6 +2,11 @@ cmake_minimum_required(VERSION 3.15)
 project(TeaWebDNS)
 
 set(CMAKE_CXX_STANDARD 17)
+if (CONFIG_FILE)
+	message("Including config file ${CONFIG_FILE}")
+	include(${CONFIG_FILE})
+	message("${spdlog_DIR}")
+endif ()
 
 #Setup the compiler (Cant be done within a function!)
 if (MSVC)
