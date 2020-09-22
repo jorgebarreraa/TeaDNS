@@ -44,6 +44,7 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 		response.header().id(*(uint16_t*) buffer);
 		response.header().set_answer(true);
 		response.header().set_query_type(parser.header().query_type());
+        response.header().set_authoritative_answer(true);
 
 		for(auto& query : parser.queries()) {
 			auto& q = response.push_query();
@@ -58,10 +59,11 @@ void WebDNSHandler::handle_message(const std::shared_ptr<DNSServerBinding>& bind
 			}
 		}
 
-		if(response.answer_count() == 0)
-			response.header().set_response_code(rcode::NXDOMAIN);
-		else
-			response.header().set_response_code(rcode::NOERROR);
+		if(response.answer_count() == 0) {
+            response.header().set_response_code(rcode::NXDOMAIN);
+		} else {
+            response.header().set_response_code(rcode::NOERROR);
+		}
 
 		char rbuffer[1024];
 		auto len = response.build(rbuffer, 1024, error);
